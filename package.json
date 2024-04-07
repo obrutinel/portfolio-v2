@@ -15,5 +15,8 @@
     "astro": "^2.2.0",
     "muuri": "^0.9.5",
     "web-animations-js": "^2.3.2"
+  },
+  "devDependencies": {
+    "@astrojs/partytown": "^1.2.1"
   }
 }
