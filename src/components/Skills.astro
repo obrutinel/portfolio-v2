@@ -7,27 +7,38 @@ import Icon from './Icon.astro';
 		<Icon icon="terminal-window" color="var(--accent-regular)" size="4rem" gradient />
 		<h2>Développement Back-End</h2>
 		<p>
-			Laravel / PHP / POO / MVC <br />
-			Principes SOLID / Standards PSR<br />
-			MySQL / MariaDB / SQLServer
+			Laravel / PHP 8 / POO / MVC<br />
+			Principes SOLID / PSR / API REST<br />
+			MySQL / MariaDB / SQL Server
 		</p>
 	</div>
 	<div class="stack gap-2 lg:gap-4">
 		<Icon icon="front" color="var(--accent-regular)" size="4rem" gradient />
 		<h2>Développement Front-End</h2>
 		<p>
-			VueJS / CSS3 / JavaScript<br />
-			JQuery / Bootstrap 5<br />
-			Figma / Photoshop
+			VueJS / JavaScript / CSS3<br />
+			Bootstrap 5 / Astro<br />
+			Figma
+		</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="sparkle" color="var(--accent-regular)" size="4rem" gradient />
+		<h2>IA &amp; automatisation</h2>
+		<p>
+			Développement assisté par IA (Claude Code, Copilot)<br />
+			Harnais d'agents : hooks, skills, sous‑agents, MCP<br />
+			Intégration d'API IA dans Laravel (Claude, OpenAI, Mistral)<br />
+			Prompts &amp; sorties structurées
 		</p>
 	</div>
 	<div class="stack gap-2 lg:gap-4">
 		<Icon icon="strategy" color="var(--accent-regular)" size="4rem" gradient />
-		<h2>Divers</h2>
+		<h2>Outils &amp; DevOps</h2>
 		<p>
-			PHPStan / Composer / GitHub<br />
-			Trello / Jira / UML / AJAX / PHPStorm<br />
-			Apache / Nginx / SEO
+			Git / GitHub Actions (CI/CD)<br />
+			Composer / PHPStan / PHPStorm<br />
+			Apache / Nginx / SSH<br />
+			Jira / SEO
 		</p>
 	</div>
 </section>
@@ -63,8 +74,8 @@ import Icon from './Icon.astro';
 
 		.skills {
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 5rem;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 4rem;
 			text-align: center;
 		}
 
