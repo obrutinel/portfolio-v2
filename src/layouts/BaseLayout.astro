@@ -10,23 +10,36 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
+	noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex } = Astro.props;
 ---
 
 <html lang="fr">
 	<head>
-		<MainHead title={title} description={description} />
+		<MainHead title={title} description={description} noindex={noindex} />
 
-		<!-- Google tag (gtag.js) -->
-		<script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-FDBQGMTGP0"></script>
-		<script type="text/partytown">
+		<!-- Google tag (gtag.js) : chargé à la première interaction du visiteur
+		     pour ne pas pénaliser le chargement de la page (remplace Partytown,
+		     dont le dossier /~partytown/ est bloqué par Hostinger). -->
+		<script is:inline>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
-
 			gtag('config', 'G-FDBQGMTGP0');
+
+			(function () {
+				var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+				function loadGtag() {
+					events.forEach(function (e) { removeEventListener(e, loadGtag); });
+					var s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FDBQGMTGP0';
+					document.head.appendChild(s);
+				}
+				events.forEach(function (e) { addEventListener(e, loadGtag, { once: true, passive: true }); });
+			})();
 		</script>
 	</head>
 	<body>

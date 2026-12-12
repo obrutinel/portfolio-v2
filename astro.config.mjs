@@ -1,14 +1,11 @@
 import { defineConfig } from 'astro/config';
-import partytown from "@astrojs/partytown";
 
 // https://astro.build/config
 export default defineConfig({
-    integrations: [
-        partytown({
-            // Adds dataLayer.push as a forwarding-event.
-            config: {
-                forward: ["dataLayer.push"],
-            },
-        }),
-    ],
+	site: 'https://www.web-worker.fr',
+	build: {
+		// Le CSS du site est très léger : on l'injecte dans la page pour supprimer
+		// les requêtes qui bloquent le rendu.
+		inlineStylesheets: 'always',
+	},
 });
