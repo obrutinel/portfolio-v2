@@ -17,7 +17,8 @@ const site = 'https://www.web-worker.fr';
 // URL canonique : toujours https://www. avec une barre finale pour les pages.
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(path, site).href;
-const shareImage = `${site}/assets/olivier.png`;
+const photo = `${site}/assets/olivier.png`;
+const shareImage = `${site}/assets/og-image.jpg`;
 
 // Données structurées : volontairement sans adresse postale, e-mail ni téléphone.
 const person = {
@@ -25,7 +26,7 @@ const person = {
 	'@type': 'Person',
 	name: 'Olivier Brutinel',
 	url: `${site}/`,
-	image: shareImage,
+	image: photo,
 	jobTitle: 'Développeur Full Stack PHP Laravel & IA',
 	worksFor: { '@type': 'Organization', name: 'Groupe Parlym', url: 'https://www.parlym.com' },
 	address: { '@type': 'PostalAddress', addressLocality: 'Marseille', addressCountry: 'FR' },
@@ -48,12 +49,15 @@ const person = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={shareImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Olivier Brutinel, développeur Full Stack PHP Laravel & IA" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#090b11" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap.xml" />
 <script type="application/ld+json" set:html={JSON.stringify(person)} />
 

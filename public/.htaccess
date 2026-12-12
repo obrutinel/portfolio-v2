@@ -8,6 +8,14 @@ RewriteCond %{HTTP_HOST} ^(www\.)?web-worker\.fr$ [NC]
 RewriteCond %{HTTP_HOST}#%{HTTPS} !^www\.web-worker\.fr#on$ [NC]
 RewriteRule ^(.*)$ https://www.web-worker.fr/$1 [R=301,L]
 
+# --- Anciennes copies du site et outils : invisibles du public et de Google ---
+# (les dossiers restent sur le serveur, rien n'est supprimé)
+RedirectMatch 404 ^/(staging|_OLD|_CARPARK|_ENGLISH_QUEST|github|~partytown|assets/portfolio)(/.*)?$
+RedirectMatch 404 ^/composer\.phar$
+
+# --- Page portfolio supprimée -> accueil ---
+RedirectMatch 301 ^/portfolio(/.*)?$ https://www.web-worker.fr/
+
 # --- Page 404 du site plutôt que celle d'Hostinger ---
 ErrorDocument 404 /404.html
 
