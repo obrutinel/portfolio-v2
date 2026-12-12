@@ -1,6 +1,8 @@
-﻿# Mise en ligne de www.web-worker.fr sur Hostinger.
+﻿# Mise en ligne MANUELLE de www.web-worker.fr sur Hostinger (secours).
+# En temps normal, le déploiement est automatique : GitHub Actions (.github/workflows/deploy.yml)
+# met le site en ligne à chaque push sur page-portfolio.
 #
-#   .\tools\deploy.ps1 -Test       vérifie la connexion SSH
+#   .\tools\deploy.ps1 -Test      vérifie la connexion SSH
 #   .\tools\deploy.ps1 -DryRun     construit le site et montre ce qui changerait, sans rien envoyer
 #   .\tools\deploy.ps1             met en ligne
 #
