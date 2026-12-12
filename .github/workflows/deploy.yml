@@ -95,8 +95,9 @@ jobs:
         run: |
           ssh_cmd="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
           backup="deploy-backups/$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
-          # Le SSH d'Hostinger refuse parfois une connexion depuis GitHub : jusqu'à 5 tentatives.
-          retry() { for i in 1 2 3 4 5; do "$@" && return 0; echo "Tentative $i échouée, nouvel essai dans $((i * 15)) s"; sleep $((i * 15)); done; return 1; }
+          # Coupures passagères : 3 tentatives. Si la machine GitHub est bloquée par Hostinger,
+          # le workflow « Relance du déploiement » relance le job sur une autre machine.
+          retry() { for i in 1 2 3; do "$@" && return 0; echo "Tentative $i échouée, nouvel essai dans $((i * 15)) s"; sleep $((i * 15)); done; return 1; }
           retry $ssh_cmd "$DEPLOY_TARGET" "test -f '$DEPLOY_DIR/index.html' && mkdir -p ~/deploy-backups"
           retry rsync -rzc --itemize-changes --chmod=D755,F644 \
             --backup --backup-dir="/home/${DEPLOY_TARGET%@*}/$backup" \
