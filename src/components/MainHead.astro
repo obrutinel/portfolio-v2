@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-	title = 'Développeur Full Stack PHP Laravel Marseille - Olivier Brutinel',
-	description = 'Olivier Brutinel, développeur Full Stack PHP Laravel à Marseille depuis 2008 : applications sur mesure, CRM, extranets, e-commerce (PHP 8, Laravel, VueJS, MySQL, SQL Server).',
+	title = 'Développeur Full Stack PHP Laravel & IA — Marseille | Olivier Brutinel',
+	description = 'Olivier Brutinel, développeur Full Stack PHP Laravel & IA à Marseille depuis 2008 : applications sur mesure, CRM, extranets, intégration d\'IA (PHP 8, Laravel, VueJS, Claude, OpenAI).',
 	noindex = false,
 } = Astro.props;
 
@@ -26,10 +26,10 @@ const person = {
 	name: 'Olivier Brutinel',
 	url: `${site}/`,
 	image: shareImage,
-	jobTitle: 'Développeur Full Stack PHP Laravel',
+	jobTitle: 'Développeur Full Stack PHP Laravel & IA',
 	worksFor: { '@type': 'Organization', name: 'Groupe Parlym', url: 'https://www.parlym.com' },
 	address: { '@type': 'PostalAddress', addressLocality: 'Marseille', addressCountry: 'FR' },
-	knowsAbout: ['Laravel', 'PHP', 'VueJS', 'JavaScript', 'MySQL', 'SQL Server', 'API REST', 'Bootstrap'],
+	knowsAbout: ['Intelligence artificielle', 'Laravel', 'PHP', 'VueJS', 'JavaScript', 'MySQL', 'SQL Server', 'API REST', 'Bootstrap'],
 	sameAs: ['https://www.linkedin.com/in/olivierbrutinel', 'https://github.com/obrutinel'],
 };
 ---
@@ -48,7 +48,7 @@ const person = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={shareImage} />
-<meta property="og:image:alt" content="Olivier Brutinel, développeur Full Stack PHP Laravel" />
+<meta property="og:image:alt" content="Olivier Brutinel, développeur Full Stack PHP Laravel & IA" />
 <meta name="twitter:card" content="summary" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
