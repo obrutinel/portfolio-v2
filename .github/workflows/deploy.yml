@@ -1,0 +1,113 @@
+# Build et mise en ligne de www.web-worker.fr sur Hostinger.
+#
+# - Pull request vers page-portfolio : build uniquement (vérifie que le site se construit).
+# - Push sur page-portfolio (ex. merge d'une PR) ou lancement manuel : build puis déploiement.
+#
+# Le déploiement envoie dist/ par rsync (seuls les fichiers dont le contenu change) et ne
+# supprime jamais rien : games/, staging/, _OLD/, le fichier de validation Google… restent.
+# Les fichiers remplacés sont sauvegardés sur le serveur dans ~/deploy-backups/<date>/
+# (conservés 60 jours).
+#
+# Secrets requis : DEPLOY_SSH_KEY (clé privée dédiée), DEPLOY_KNOWN_HOSTS (empreintes du serveur).
+# Hôte, port, utilisateur et dossier : tools/deploy.config.json.
+
+name: Déploiement
+
+on:
+  push:
+    branches: [page-portfolio]
+  pull_request:
+    branches: [page-portfolio]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Contrôle du build
+        run: |
+          for f in index.html experiences/index.html competences/index.html mentions-legales/index.html 404.html sitemap.xml robots.txt .htaccess; do
+            test -s "dist/$f" || { echo "::error::dist/$f manquant"; exit 1; }
+          done
+          grep -q 'rel="canonical"' dist/index.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          include-hidden-files: true # .htaccess
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/page-portfolio'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.web-worker.fr/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/deploy.config.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Configuration SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cfg=tools/deploy.config.json
+          {
+            echo "DEPLOY_TARGET=$(jq -r '.user + "@" + .host' $cfg)"
+            echo "DEPLOY_PORT=$(jq -r .port $cfg)"
+            echo "DEPLOY_DIR=$(jq -r .remoteDir $cfg)"
+            echo "SITE_URL=$(jq -r '.siteUrl | rtrimstr("/")' $cfg)"
+          } >> "$GITHUB_ENV"
+
+      - name: Envoi (rsync, sans suppression)
+        run: |
+          ssh_cmd="ssh -p $DEPLOY_PORT -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          backup="deploy-backups/$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          $ssh_cmd "$DEPLOY_TARGET" "test -f '$DEPLOY_DIR/index.html' && mkdir -p ~/deploy-backups"
+          rsync -rzc --itemize-changes --chmod=D755,F644 \
+            --backup --backup-dir="/home/${DEPLOY_TARGET%@*}/$backup" \
+            -e "$ssh_cmd" dist/ "$DEPLOY_TARGET:$DEPLOY_DIR/"
+          # Sauvegardes de plus de 60 jours
+          $ssh_cmd "$DEPLOY_TARGET" "find ~/deploy-backups -mindepth 1 -maxdepth 1 -type d -mtime +60 -exec rm -rf {} +"
+
+      - name: Vérification HTTP
+        run: |
+          for path in / /experiences/ /competences/ /mentions-legales/ /sitemap.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path?deploy=$GITHUB_RUN_ID")
+            echo "$code  $SITE_URL$path"
+            test "$code" = 200
+          done
+          curl -fsS "$SITE_URL/?deploy=$GITHUB_RUN_ID" | grep -q 'rel="canonical"'
+          echo "::notice::Site en ligne. Le CDN Hostinger peut servir l'ancienne version quelques minutes (purge : hPanel > Performance > CDN)."
