@@ -22,7 +22,7 @@ const iconLinks: { label: string; href: string; icon: IconProps['icon'] }[] = [
 <nav>
 	<div class="menu-header">
 		<a href="/" class="site-title">
-			<img src="../assets/logo.svg" alt="Olivier Brutinel - Développeur Full Stack PHP Laravel" width="40" height="40"/>
+			<img src="/assets/logo.svg" alt="Olivier Brutinel - Développeur Full Stack PHP Laravel" width="40" height="40"/>
 			Web-Worker
 		</a>
 		<menu-button>
@@ -61,7 +61,7 @@ const iconLinks: { label: string; href: string; icon: IconProps['icon'] }[] = [
 			<div class="socials">
 				{
 					iconLinks.map(({ href, icon, label }) => (
-						<a href={href} class="social" target="_blank">
+						<a href={href} class="social" target="_blank" rel="noopener">
 							<span class="sr-only">{label}</span>
 							<Icon icon={icon} />
 						</a>

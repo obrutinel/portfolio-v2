@@ -4,20 +4,56 @@ import '../styles/global.css';
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
+	noindex?: boolean;
 }
 
 const {
 	title = 'Développeur Full Stack PHP Laravel Marseille - Olivier Brutinel',
-	description = 'Développeur Full Stack PHP Laravel Marseille (PHP8, Laravel, MySQL, HTML5, CSS3, Bootstrap5, responsive, jQuery, JavaScript)',
+	description = 'Olivier Brutinel, développeur Full Stack PHP Laravel à Marseille depuis 2008 : applications sur mesure, CRM, extranets, e-commerce (PHP 8, Laravel, VueJS, MySQL, SQL Server).',
+	noindex = false,
 } = Astro.props;
+
+const site = 'https://www.web-worker.fr';
+// URL canonique : toujours https://www. avec une barre finale pour les pages.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, site).href;
+const shareImage = `${site}/assets/olivier.png`;
+
+// Données structurées : volontairement sans adresse postale, e-mail ni téléphone.
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Olivier Brutinel',
+	url: `${site}/`,
+	image: shareImage,
+	jobTitle: 'Développeur Full Stack PHP Laravel',
+	worksFor: { '@type': 'Organization', name: 'Groupe Parlym', url: 'https://www.parlym.com' },
+	address: { '@type': 'PostalAddress', addressLocality: 'Marseille', addressCountry: 'FR' },
+	knowsAbout: ['Laravel', 'PHP', 'VueJS', 'JavaScript', 'MySQL', 'SQL Server', 'API REST', 'Bootstrap'],
+	sameAs: ['https://www.linkedin.com/in/olivierbrutinel', 'https://github.com/obrutinel'],
+};
 ---
 
 <meta charset="UTF-8" />
-<meta name="description" property="og:description" content={description} />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+<meta name="author" content="Olivier Brutinel" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Web-Worker — Olivier Brutinel" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:alt" content="Olivier Brutinel, développeur Full Stack PHP Laravel" />
+<meta name="twitter:card" content="summary" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap.xml" />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
 
 <script is:inline>
 	// This code is inlined in the head to make dark mode instant & blocking.

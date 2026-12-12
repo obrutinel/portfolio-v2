@@ -329,7 +329,7 @@ h5 {
 	fill: var(--gray-200);
 }
 
-.formation h1 {
+.formation > .title {
 	text-align: center;
 	font-size: var(--text-4xl);
 	margin: 5rem 0 3.2rem;

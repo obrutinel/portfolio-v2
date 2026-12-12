@@ -1,0 +1,42 @@
+Options +FollowSymLinks -MultiViews
+Options -Indexes
+
+# --- Redirection unique vers https://www.web-worker.fr ---
+# (ne vise que web-worker.fr et www.web-worker.fr : les sous-domaines comme games.* ne sont pas concernés)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?web-worker\.fr$ [NC]
+RewriteCond %{HTTP_HOST}#%{HTTPS} !^www\.web-worker\.fr#on$ [NC]
+RewriteRule ^(.*)$ https://www.web-worker.fr/$1 [R=301,L]
+
+# --- Page 404 du site plutôt que celle d'Hostinger ---
+ErrorDocument 404 /404.html
+
+# --- Cache navigateur ---
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresDefault "access plus 1 month"
+	ExpiresByType text/html "access plus 1 hour"
+	ExpiresByType image/svg+xml "access plus 1 month"
+	ExpiresByType image/webp "access plus 1 month"
+	ExpiresByType image/png "access plus 1 month"
+	ExpiresByType image/jpeg "access plus 1 month"
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType application/xml "access plus 1 day"
+	ExpiresByType text/plain "access plus 1 day"
+</IfModule>
+
+# --- En-têtes de sécurité ---
+<IfModule mod_headers.c>
+	Header always set Strict-Transport-Security "max-age=31536000"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set Cross-Origin-Opener-Policy "same-origin"
+	Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+	# Fichiers générés par Astro (nom contenant un hash) : cache d'un an
+	<If "%{REQUEST_URI} =~ m#^/_astro/#">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+</IfModule>

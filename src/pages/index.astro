@@ -22,12 +22,12 @@ const projects = (await getCollection('work'))
 
 <BaseLayout>
 	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper home stack gap-8 lg:gap-20">
+		<main class="wrapper home stack gap-8 lg:gap-20">
 			<header class="hero home">
 				<Hero
 					title="Bonjour, je suis Olivier Brutinel"
 					tagline="Développeur Full Stack PHP"
-					badge="10+ exp"
+					badge="15+ ans d'exp."
 					align="start"
 				>
 					<!--<div class="roles">
@@ -40,7 +40,11 @@ const projects = (await getCollection('work'))
 					alt="Développeur Full Stack PHP Laravel Marseille - Olivier Brutinel"
 					width="250"
 					height="250"
-					src="/assets/olivier.png"
+					src="/assets/olivier-250.webp"
+					srcset="/assets/olivier-250.webp 250w, /assets/olivier-500.webp 500w"
+					sizes="(max-width: 768px) 50vw, 250px"
+					fetchpriority="high"
+					decoding="async"
 				/>
 			</header>
 
@@ -54,7 +58,7 @@ const projects = (await getCollection('work'))
 
 			<Skills />
 
-		</div>
+		</main>
 
 	</div>
 </BaseLayout>
