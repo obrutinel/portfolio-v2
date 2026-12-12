@@ -41,30 +41,6 @@ import SoftSkills from "../components/SoftSkills.astro";
 			<div class="spacer"></div>
 
 			<section class="blocs special">
-				<h2>Intelligence artificielle</h2>
-			</section>
-			<ul class="box ai">
-				<li>
-					<h3>Assistants de code</h3>
-					<p>Claude Code, GitHub Copilot</p>
-				</li>
-				<li>
-					<h3>Prompt engineering</h3>
-					<p>Sorties structurées (JSON), appels d'outils</p>
-				</li>
-				<li>
-					<h3>Agents IA</h3>
-					<p>Serveurs MCP (Model Context Protocol)</p>
-				</li>
-				<li>
-					<h3>Points de vigilance</h3>
-					<p>RGPD, données sensibles, maîtrise des coûts, vérification des réponses</p>
-				</li>
-			</ul>
-
-			<div class="spacer"></div>
-
-			<section class="blocs special">
 				<h2>Soft skills</h2>
 			</section>
 			<SoftSkills />
@@ -76,45 +52,6 @@ import SoftSkills from "../components/SoftSkills.astro";
 </BaseLayout>
 
 <style>
-	.ai {
-		display: grid;
-		gap: 2rem;
-		margin: 0;
-		list-style: none;
-		border: 1px solid var(--gray-800);
-		border-radius: 0.75rem;
-		padding: 1.5rem;
-		background-color: var(--gray-999_40);
-		box-shadow: var(--shadow-sm);
-		text-align: center;
-	}
-
-	.ai h3 {
-		font-size: var(--text-lg);
-		margin-bottom: 0.5rem;
-	}
-
-	.ai p {
-		color: var(--gray-400);
-	}
-
-	@media (min-width: 50em) {
-		.ai {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 3rem 4rem;
-			border-radius: 1.5rem;
-			padding: 2.5rem;
-		}
-
-		.ai h3 {
-			font-size: 1.6rem;
-		}
-
-		.ai p {
-			font-size: var(--text-lg);
-		}
-	}
-
 	.about {
 		display: flex;
 		flex-direction: column;
