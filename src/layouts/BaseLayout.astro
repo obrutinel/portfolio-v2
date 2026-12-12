@@ -30,7 +30,7 @@ const { title, description, noindex } = Astro.props;
 			gtag('config', 'G-FDBQGMTGP0');
 
 			(function () {
-				var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+				var events = ['pointerdown', 'keydown', 'touchstart', 'mousemove'];
 				function loadGtag() {
 					events.forEach(function (e) { removeEventListener(e, loadGtag); });
 					var s = document.createElement('script');
